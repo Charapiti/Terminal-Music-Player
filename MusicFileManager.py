@@ -10,14 +10,17 @@ class MusicFileManager:
         self.currentFile = self.options["last_played_file"]
         self.currentFileIndex = self.musicFiles.index(self.currentFile) if self.currentFile in self.musicFiles else 0
 
-
-
     def getCurrentFile(self):
         return os.path.join(self.directory, self.musicFiles[self.currentFileIndex])
+
+    def getCurrentFileName(self):
+        return self.musicFiles[self.currentFileIndex]
 
     def setCurrentFile(self, file):
         self.currentFile = self.directory, file
         self.currentFileIndex = self.musicFiles.index(file)
+        self.options["last_played_file"] = file
+        json.dump(self.options, open("options.json", "w"))
 
     def nextFile(self):
         self.currentFileIndex = (self.currentFileIndex + 1) % len(self.musicFiles)

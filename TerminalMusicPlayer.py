@@ -1,54 +1,62 @@
 import KeyDetection
-import MusicFileManager
+from MusicFileManager import MusicFileManager
 import pygame
 import time
 
 
-def main():
-    key_detector = KeyDetection.KeyDetection()
-    music_manager = MusicFileManager.MusicFileManager()
-    paused = False
 
-    print("menu")
-    print("q: quit")
-    print("n: next")
-    print("p: previous")
-    print("space: pause/unpause")
-    
-    pygame.mixer.init()
-    pygame.mixer.music.load(music_manager.getCurrentFile())
-    pygame.mixer.music.set_volume(1)
-    pygame.mixer.music.play()
+class TerminalMusicPlayer:
+    def __init__(self):
+        self.key_detector = KeyDetection.KeyDetection()
+        self.music_manager = MusicFileManager()
+        self.paused = False
+        pygame.mixer.init()
+        pygame.mixer.music.load(self.music_manager.getCurrentFile())
+        pygame.mixer.music.set_volume(1)
 
-    while True:
-        key = key_detector.getKey()
-        if key in ("q", "\x03"):
-            break
-        elif key == "n":
-            music_manager.nextFile()
-            print("Playing: " + music_manager.getCurrentFile())
-            play(music_manager)
-        elif key == "p":
-            music_manager.previousFile()
-            print("Playing: " + music_manager.getCurrentFile())
-            play(music_manager)
-        elif key == " ":
-            if paused:
-                pygame.mixer.music.unpause()
-                paused = False
-            else:
-                pygame.mixer.music.pause()
-                paused = True
+    def printMenu(self):
+        print("menu")
+        print("q: quit")
+        print("n: next")
+        print("p: previous")
+        print("space: pause/unpause")
 
-        if not paused and not pygame.mixer.music.get_busy():
-            print("Playing: " + music_manager.getCurrentFile())
-            play(music_manager)
+    def play(self):
+        self.printMenu()
+        pygame.mixer.music.load(self.music_manager.getCurrentFile())
+        pygame.mixer.music.play()
+        
 
+    def start(self):
+        print("Now Playing: " + self.music_manager.getCurrentFileName())
+        self.play()
 
-def play(manager):
-    pygame.mixer.music.load(manager.getCurrentFile())
-    pygame.mixer.music.play()
+        while True:
+            key = self.key_detector.getKey()
+            if key in ("q", "\x03"):
+                break
+            elif key == "n":
+                self.music_manager.nextFile()
+                print("Playing: " + self.music_manager.getCurrentFileName())
+                self.play()
+            elif key == "p":
+                self.music_manager.previousFile()
+                print("Playing: " + self.music_manager.getCurrentFileName())
+                self.play()
+            elif key == " ":
+                if self.paused:
+                    pygame.mixer.music.unpause()
+                    self.paused = False
+                else:
+                    pygame.mixer.music.pause()
+                    self.paused = True
+
+            if not self.paused and not pygame.mixer.music.get_busy():
+                self.music_manager.nextFile()
+                print("Playing: " + self.music_manager.getCurrentFileName())
+                self.play()
 
 
 if __name__ == "__main__":
-    main()
+    player = TerminalMusicPlayer()
+    player.start()
