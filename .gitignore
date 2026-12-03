@@ -1,2 +1,3 @@
-# music directory to be ignored by Git
+# directories
 /music/
+__pycache__/
