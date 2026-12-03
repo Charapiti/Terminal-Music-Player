@@ -1,2 +1,2 @@
 # music directory to be ignored by Git
-./music/
+/music/
