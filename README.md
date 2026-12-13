@@ -1,5 +1,7 @@
 # Terminal Music Player
 
+![Cross-platform check](https://github.com/Charapiti/Terminal-Music-Player/actions/workflows/test.yml/badge.svg)
+
 A super simple music player that runs right in your terminal. Its only dependency is [pygame](https://www.pygame.org/), which handles audio playback. The interface is drawn with plain ANSI escape codes, so there is nothing else to install.
 
 ## Features
