@@ -6,7 +6,6 @@ class MusicFileManager:
         self.options = json.load(open("options.json"))
         self.directory = self.options["music_directory"]
         self.musicFiles = sorted([f for f in os.listdir(self.directory) if f.endswith(('.mp3', '.wav'))])
-        self.loop = self.options["loop"]
         self.currentFile = self.options["last_played_file"]
         self.currentFileIndex = self.musicFiles.index(self.currentFile) if self.currentFile in self.musicFiles else 0
 
