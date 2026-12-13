@@ -1,0 +1,36 @@
+name: Cross-platform check
+on: [push, pull_request]
+
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      SDL_AUDIODRIVER: dummy   # lets pygame run without a sound card
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - run: pip install pygame
+      - name: Compile and import check
+        run: |
+          python -m compileall .
+          python -c "import KeyDetection, DrawingBoard, MusicFileManager"
+      - name: Audio smoke test
+        run: |
+          python -c "
+          import wave, os
+          os.makedirs('music', exist_ok=True)
+          w = wave.open('music/test.wav', 'wb')
+          w.setnchannels(1); w.setsampwidth(2); w.setframerate(22050)
+          w.writeframes(b'\x00\x00' * 22050); w.close()
+          import pygame, MusicFileManager
+          pygame.mixer.init()
+          m = MusicFileManager.MusicFileManager()
+          pygame.mixer.music.load(m.getCurrentFile())
+          print('OK')
+          "
